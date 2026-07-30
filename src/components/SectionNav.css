@@ -1,0 +1,75 @@
+.section-nav {
+  position: fixed;
+  top: 50%;
+  right: clamp(1rem, 3vw, 2.5rem);
+  transform: translateY(-50%);
+  z-index: 50;
+}
+
+.section-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.section-nav button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.2rem 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: inherit;
+}
+
+.section-nav .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  background: transparent;
+  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  flex-shrink: 0;
+}
+
+.section-nav button.active .dot {
+  background: #ffd27a;
+  border-color: #ffd27a;
+  transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(255, 210, 122, 0.8);
+}
+
+.section-nav .label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, max-width 0.25s ease;
+}
+
+.section-nav li:hover .label,
+.section-nav button.active .label {
+  opacity: 1;
+  max-width: 140px;
+}
+
+.section-nav button.active {
+  color: #ffd27a;
+}
+
+@media (max-width: 720px) {
+  .section-nav .label {
+    display: none;
+  }
+  .section-nav {
+    right: 0.75rem;
+  }
+}

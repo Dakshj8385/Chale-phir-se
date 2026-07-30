@@ -1,0 +1,114 @@
+.upcoming-trips-section {
+  background: radial-gradient(ellipse at top, #1a1420 0%, #05060a 70%);
+}
+
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.75rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.trip-card {
+  background: #12141c;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.trip-card-image {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+  background-color: #1c1f28;
+  position: relative;
+}
+
+.trip-badge {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  background: #ffd27a;
+  color: #241a05;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+}
+
+.trip-card-body {
+  padding: 1.3rem 1.4rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.trip-dates {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffd27a;
+}
+
+.trip-card-body h3 {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+}
+
+.trip-tagline {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-style: italic;
+}
+
+.trip-description {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.65);
+  line-height: 1.5;
+}
+
+.trip-highlights {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.trip-footer {
+  margin-top: auto;
+  padding-top: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.trip-price {
+  font-weight: 600;
+  color: #fff;
+}
+
+.trip-cta {
+  background: #ffd27a;
+  color: #241a05;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  transition: transform 0.2s ease;
+}
+
+.trip-cta:hover {
+  transform: translateY(-2px);
+}

@@ -1,0 +1,65 @@
+.past-trips-section {
+  background: radial-gradient(ellipse at top, #14181f 0%, #05060a 70%);
+}
+
+.trip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.location-card {
+  position: relative;
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #10131a;
+  cursor: pointer;
+  padding: 0;
+  aspect-ratio: 4 / 5;
+  text-align: left;
+}
+
+.location-card-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.location-card:hover .location-card-image {
+  transform: scale(1.08);
+}
+
+.location-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.1) 55%, transparent 100%);
+}
+
+.location-card-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 1.1rem 1.2rem;
+  color: #fff;
+}
+
+.location-card-info h3 {
+  margin: 0 0 0.2rem;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.3rem;
+}
+
+.location-card-info span {
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.75);
+}

@@ -1,0 +1,37 @@
+import { useMemo } from 'react'
+import * as THREE from 'three'
+import { getGlowTexture } from './glowTexture'
+
+interface CelestialProps {
+  color: string
+  glowColor: string
+  height: number
+  size: number
+}
+
+export function Celestial({ color, glowColor, height, size }: CelestialProps) {
+  const texture = getGlowTexture()
+  const y = -3 + height * 8
+  const glowMaterial = useMemo(
+    () =>
+      new THREE.SpriteMaterial({
+        map: texture,
+        color: glowColor,
+        transparent: true,
+        opacity: 0.8,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      }),
+    [texture, glowColor],
+  )
+  const coreMaterial = useMemo(() => new THREE.MeshBasicMaterial({ color, fog: false }), [color])
+
+  return (
+    <group position={[-3.6, y, -4.5]}>
+      <sprite material={glowMaterial} scale={[size * 5, size * 5, 1]} />
+      <mesh material={coreMaterial}>
+        <circleGeometry args={[size * 0.9, 32]} />
+      </mesh>
+    </group>
+  )
+}

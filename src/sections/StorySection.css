@@ -1,0 +1,28 @@
+.story-section {
+  background: radial-gradient(ellipse at bottom, #101820 0%, #05060a 70%);
+  align-items: center;
+  justify-content: center;
+}
+
+.story-content {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.story-content h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.story-content p {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(245, 244, 242, 0.78);
+  margin: 0;
+}

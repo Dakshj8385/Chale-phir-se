@@ -1,0 +1,44 @@
+.floating-title-hitbox {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  padding: 2rem 1.5rem;
+}
+
+.floating-title-tilt {
+  transform-style: preserve-3d;
+  cursor: default;
+}
+
+.floating-title-text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-shadow:
+    0 0 18px var(--title-glow, #fff),
+    0 0 44px var(--title-glow, #fff),
+    0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.floating-title-letter {
+  display: inline-block;
+  white-space: pre;
+}
+
+.floating-title-tagline {
+  margin-top: 1.1rem;
+  font-size: clamp(0.95rem, 2vw, 1.2rem);
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  max-width: 32ch;
+}
