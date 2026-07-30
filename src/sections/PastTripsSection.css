@@ -11,6 +11,17 @@
   width: 100%;
 }
 
+@media (max-width: 480px) {
+  .trip-grid {
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+  }
+
+  .location-card {
+    aspect-ratio: 16 / 10;
+  }
+}
+
 .location-card {
   position: relative;
   border: none;

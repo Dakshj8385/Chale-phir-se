@@ -4,7 +4,7 @@ import { useSectionStore } from '../store/useSectionStore'
 import { siteConfig } from '../config/site'
 import './FloatingTitle.css'
 
-const LETTERS = siteConfig.name.split('')
+const WORDS = siteConfig.name.split(' ').map((word) => word.split(''))
 
 export function FloatingTitle({ isActive, glowColor }: { isActive: boolean; glowColor: string }) {
   const wheelPulse = useSectionStore((s) => s.wheelPulse)
@@ -36,6 +36,8 @@ export function FloatingTitle({ isActive, glowColor }: { isActive: boolean; glow
     rotateY.set(0)
   }
 
+  let letterIndex = 0
+
   return (
     <div className="floating-title-hitbox" onMouseMove={handleMouseMove} onMouseLeave={handleMouseLeave}>
       <motion.div
@@ -57,16 +59,23 @@ export function FloatingTitle({ isActive, glowColor }: { isActive: boolean; glow
             animate={{ scale: [1, 0.94, 1], filter: ['blur(0px)', 'blur(4px)', 'blur(0px)'] }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
           >
-            {LETTERS.map((ch, i) => (
-              <motion.span
-                key={i}
-                className="floating-title-letter"
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.035, duration: 0.5, ease: 'easeOut' }}
-              >
-                {ch === ' ' ? ' ' : ch}
-              </motion.span>
+            {WORDS.map((word, wi) => (
+              <span className="floating-title-word" key={wi}>
+                {word.map((ch) => {
+                  const i = letterIndex++
+                  return (
+                    <motion.span
+                      key={i}
+                      className="floating-title-letter"
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: i * 0.035, duration: 0.5, ease: 'easeOut' }}
+                    >
+                      {ch}
+                    </motion.span>
+                  )
+                })}
+              </span>
             ))}
           </motion.h1>
         </motion.div>

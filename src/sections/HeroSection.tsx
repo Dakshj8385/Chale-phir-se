@@ -12,7 +12,7 @@ export function HeroSection() {
 
   return (
     <section className="hero-section">
-      <HeroScene timeOfDay={timeOfDay} />
+      <HeroScene timeOfDay={timeOfDay} isActive={index === 0} />
       <div className="hero-overlay">
         <FloatingTitle isActive={index === 0} glowColor={theme.titleGlow} />
         <p className="hero-scene-label">{theme.label}</p>

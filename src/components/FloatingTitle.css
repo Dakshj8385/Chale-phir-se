@@ -17,16 +17,21 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  gap: 0 0.28em;
   margin: 0;
   font-family: 'Playfair Display', Georgia, serif;
   font-weight: 700;
-  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-size: clamp(2.1rem, 8vw, 6rem);
   letter-spacing: 0.02em;
   color: #fff;
   text-shadow:
     0 0 18px var(--title-glow, #fff),
     0 0 44px var(--title-glow, #fff),
     0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.floating-title-word {
+  display: inline-flex;
 }
 
 .floating-title-letter {

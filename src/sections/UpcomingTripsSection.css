@@ -11,6 +11,13 @@
   width: 100%;
 }
 
+@media (max-width: 560px) {
+  .upcoming-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
 .trip-card {
   background: #12141c;
   border-radius: 16px;
