@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import type { PastTripMedia } from '../data/types'
 import './MediaLightbox.css'
@@ -26,7 +27,12 @@ export function MediaLightbox({ title, media, activeIndex, onClose, onNavigate }
 
   if (!item) return null
 
-  return (
+  // Rendered via portal directly under <body>: App.tsx's sliding section
+  // track has an animated `transform`, which per the CSS spec turns it into
+  // the containing block for any `position: fixed` descendant — without the
+  // portal, this modal would anchor to the (currently scrolled) track
+  // instead of the actual viewport.
+  return createPortal(
     <AnimatePresence>
       <motion.div
         className="lightbox-backdrop"
@@ -83,6 +89,7 @@ export function MediaLightbox({ title, media, activeIndex, onClose, onNavigate }
           </div>
         </div>
       </motion.div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   )
 }

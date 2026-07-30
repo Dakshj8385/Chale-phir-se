@@ -15,7 +15,7 @@ function App() {
   const index = useSectionStore((s) => s.index)
 
   return (
-    <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', touchAction: 'none' }}>
+    <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden' }}>
       <motion.div
         animate={{ y: `-${index * 100}dvh` }}
         transition={{ duration: 0.85, ease: [0.65, 0, 0.35, 1] }}
