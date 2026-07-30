@@ -7,7 +7,10 @@ const PREFERS_REDUCED_MOTION =
 
 function buildRidgeShape(seed: number, width: number, baseline: number, peakHeight: number) {
   const shape = new THREE.Shape()
-  const segments = 10
+  // Fine enough that even the narrow horizontal slice visible on a portrait
+  // phone screen (a fraction of the full width) still shows real jaggedness
+  // instead of a single flat line segment.
+  const segments = 40
   shape.moveTo(-width / 2, -baseline)
   for (let i = 0; i <= segments; i++) {
     const x = -width / 2 + (width * i) / segments

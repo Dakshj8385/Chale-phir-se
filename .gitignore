@@ -15,6 +15,18 @@ dist-ssr
 # Generated manifests (auto-built from public/past-trips & public/upcoming-trips)
 src/data/*.generated.json
 
+# Raw phone-camera originals (auto-converted to .jpg/.mp4 by scripts/convert-media.mjs,
+# which is what the site actually serves) — kept out of git to avoid bloating a public
+# repo with full-res/4K originals. They stay on disk locally either way.
+public/past-trips/**/*.heic
+public/past-trips/**/*.heif
+public/past-trips/**/*.mov
+public/past-trips/**/*.m4v
+public/upcoming-trips/**/*.heic
+public/upcoming-trips/**/*.heif
+public/upcoming-trips/**/*.mov
+public/upcoming-trips/**/*.m4v
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

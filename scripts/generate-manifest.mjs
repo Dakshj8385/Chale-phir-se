@@ -12,6 +12,18 @@ const dataDir = join(rootDir, 'src', 'data')
 
 const IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'])
 const VIDEO_EXT = new Set(['.mp4', '.webm', '.mov', '.m4v'])
+const HEIC_EXT = new Set(['.heic', '.heif'])
+// .mov/.m4v often carry HEVC video and metadata-only rotation that browsers
+// render inconsistently (sideways video, or nothing at all). When a
+// converted .mp4 sibling exists (via `npm run convert-media`), prefer it and
+// hide the raw file so the gallery doesn't show the same clip twice.
+const PREFER_CONVERTED_VIDEO_EXT = new Set(['.mov', '.m4v'])
+
+const unconvertedWarnings = []
+
+function hasSibling(files, file, newExt) {
+  return files.includes(`${basename(file, extname(file))}${newExt}`)
+}
 
 function listDirs(dir) {
   try {
@@ -57,9 +69,20 @@ function buildPastTrips() {
     const files = listFiles(folderPath)
     const slug = slugify(folderName)
 
+    for (const f of files) {
+      const ext = extname(f).toLowerCase()
+      if (HEIC_EXT.has(ext) && !hasSibling(files, f, '.jpg')) {
+        unconvertedWarnings.push(`past-trips/${folderName}/${f}`)
+      }
+      if (PREFER_CONVERTED_VIDEO_EXT.has(ext) && !hasSibling(files, f, '.mp4')) {
+        unconvertedWarnings.push(`past-trips/${folderName}/${f}`)
+      }
+    }
+
     const media = files
       .filter((f) => IMAGE_EXT.has(extname(f).toLowerCase()) || VIDEO_EXT.has(extname(f).toLowerCase()))
       .filter((f) => basename(f, extname(f)).toLowerCase() !== 'cover')
+      .filter((f) => !(PREFER_CONVERTED_VIDEO_EXT.has(extname(f).toLowerCase()) && hasSibling(files, f, '.mp4')))
       .map((f) => ({
         type: IMAGE_EXT.has(extname(f).toLowerCase()) ? 'image' : 'video',
         src: `/past-trips/${encodeURIComponent(folderName)}/${encodeURIComponent(f)}`,
@@ -98,6 +121,12 @@ function buildUpcomingTrips() {
     } catch (err) {
       console.warn(`[manifest] Skipping ${folderName}: invalid info.json (${err.message})`)
       continue
+    }
+
+    for (const f of files) {
+      if (HEIC_EXT.has(extname(f).toLowerCase()) && !hasSibling(files, f, '.jpg')) {
+        unconvertedWarnings.push(`upcoming-trips/${folderName}/${f}`)
+      }
     }
 
     const explicitCover = files.find((f) => basename(f, extname(f)).toLowerCase() === 'cover')
@@ -146,6 +175,13 @@ function main() {
   console.log(
     `[manifest] ${stamp} — ${pastTrips.length} past trip location(s), ${upcomingTrips.length} upcoming trip(s)`,
   )
+
+  if (unconvertedWarnings.length > 0) {
+    console.warn(
+      `[manifest] ${unconvertedWarnings.length} file(s) can't be shown as-is (HEIC photo or .mov/.m4v video with no converted copy). Run \`npm run convert-media\` to fix:`,
+    )
+    for (const w of unconvertedWarnings) console.warn(`  - ${w}`)
+  }
 }
 
 main()

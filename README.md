@@ -39,7 +39,32 @@ public/past-trips/
 Any folder name works — it just becomes the location's display name. Add,
 rename, or delete folders/files any time; while `npm run dev` is running the
 site updates automatically. Supported images: `.jpg .jpeg .png .webp .gif`.
-Supported videos: `.mp4 .webm .mov`.
+Supported videos: `.mp4 .webm` (`.mov`/`.m4v` work as a fallback, but see
+below — browsers handle their rotation/codec inconsistently).
+
+### iPhone photos and videos (HEIC / MOV)
+
+By default, iPhones save photos as `.heic` and videos as `.mov` (often HEVC,
+with rotation stored as metadata) — browsers largely can't display `.heic` at
+all, and `.mov` rotation is handled inconsistently, so a portrait video can
+come out sideways.
+
+**You don't need to do anything about this.** Whenever `npm run dev` is
+running, dropping `.heic`/`.mov` files into a trip folder is automatically
+detected and converted in the background — a same-named `.jpg` (via macOS's
+built-in `sips`) or `.mp4` (via `ffmpeg`, with the correct orientation baked
+into the video itself) appears next to the original within a few seconds,
+and the site picks it up right after. Nothing is deleted; originals stay put.
+`npm run build` does the same conversion pass before every production build,
+so it's also covered if you build/deploy without `npm run dev` running.
+
+If you'd rather your phone save directly in a web-friendly format (skips the
+conversion step entirely, and the videos won't need re-encoding): iPhone
+Settings → Camera → Formats → **Most Compatible**.
+
+(`npm run convert-media` still exists if you ever want to trigger a
+conversion pass by hand — e.g. right before a build, without starting the
+dev server.)
 
 ## Adding upcoming trips
 
@@ -78,7 +103,7 @@ placeholder contact details there before launching.
 ## Building for production
 
 ```bash
-npm run build   # regenerates the content manifest, then builds to dist/
+npm run build   # converts new media, regenerates the content manifest, then builds to dist/
 npm run preview # serve the production build locally
 ```
 
